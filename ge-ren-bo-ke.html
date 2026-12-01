@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>mrnobodycheems 的博客 · 计算机学习与个人生活</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :root{
+        --bg:#fbfaf7;
+        --surface:#ffffff;
+        --surface-2:#f3f1ea;
+        --ink:#1d2733;
+        --ink-soft:#48586a;
+        --muted:#7c8a99;
+        --line:#e3e0d6;
+        --teal:#0f766e;
+        --teal-soft:#e2f1ee;
+        --amber:#b45309;
+        --amber-soft:#faf0dd;
+        --code-bg:#14202e;
+        --code-ink:#dbe7f3;
+        --radius:10px;
+        --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+        --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+        --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#10161d;
+          --surface:#17212c;
+          --surface-2:#1d2937;
+          --ink:#e8eef4;
+          --ink-soft:#b3c0cd;
+          --muted:#8496a7;
+          --line:#2a3948;
+          --teal:#2dd4bf;
+          --teal-soft:#123331;
+          --amber:#f0b35c;
+          --amber-soft:#3a2c14;
+          --code-bg:#0b1118;
+          --code-ink:#cfe0ef;
+        }
+      }
+      *{box-sizing:border-box;}
+      html{scroll-behavior:smooth;}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+      a{color:var(--teal);text-decoration:none;}
+      a:hover{text-decoration:underline;}
+      img{max-width:100%;display:block;}
+      .wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+
+      /* ---- top bar ---- */
+      .topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);}
+      .topbar-in{display:flex;align-items:center;gap:14px;min-height:58px;}
+      .brand{font-family:var(--mono);font-weight:700;font-size:17px;color:var(--ink);letter-spacing:-.02em;}
+      .brand:hover{text-decoration:none;}
+      .brand .dot{color:var(--amber);}
+      .topnav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap;}
+      .topnav a{color:var(--ink-soft);font-size:14.5px;padding:8px 12px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center;}
+      .topnav a:hover{background:var(--surface-2);text-decoration:none;color:var(--ink);}
+      .gh-btn{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--bg)!important;font-weight:600;border-radius:8px;}
+      .gh-btn:hover{background:var(--ink);opacity:.88;}
+      .gh-btn svg{width:17px;height:17px;fill:currentColor;flex:none;}
+
+      /* ---- hero ---- */
+      .hero{padding:44px 0 8px;}
+      .hero h1{font-family:var(--serif);font-size:clamp(30px,4.6vw,44px);line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:.01em;}
+      .hero h1 .hl{color:var(--teal);}
+      .hero p.lede{font-size:17px;color:var(--ink-soft);margin:0 0 22px;max-width:34em;}
+      .handle{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;color:var(--ink-soft);}
+      .handle .avatar{width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;font-family:var(--sans);}
+      .handle a{font-weight:600;}
+      .open-blog{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;font-weight:700;border-radius:9px;padding:11px 20px;font-size:15.5px;margin-top:20px;}
+      .open-blog:hover{opacity:.9;text-decoration:none;color:#fff;}
+      .hero-stats{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap;}
+      .hero-stats div b{display:block;font-size:21px;font-family:var(--mono);font-weight:700;line-height:1.2;}
+      .hero-stats div span{font-size:13px;color:var(--muted);}
+
+      /* ---- sections ---- */
+      section{padding:44px 0 8px;}
+      .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;flex-wrap:wrap;}
+      .sec-head h2{font-family:var(--serif);font-size:25px;margin:0;font-weight:700;}
+      .sec-head p{margin:0;color:var(--muted);font-size:14.5px;}
+      .sec-head .more{margin-left:auto;font-size:14px;}
+
+      /* ---- reader ---- */
+      .reader{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px 34px 26px;margin-top:26px;}
+      .reader .r-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
+      .reader h2{font-family:var(--serif);font-size:27px;line-height:1.4;margin:0 0 12px;font-weight:700;}
+      .reader .r-sub{color:var(--muted);font-size:14px;margin-bottom:18px;}
+      .reader-body{font-size:16.5px;color:var(--ink);}
+      .reader-body p{margin:0 0 1em;}
+      .reader-body h3{font-family:var(--serif);font-size:19px;margin:1.4em 0 .5em;}
+      .reader-body ul{margin:.4em 0 1em;padding-left:1.4em;}
+      .reader-body li{margin:.3em 0;}
+      .reader-body code{font-family:var(--mono);font-size:.88em;background:var(--surface-2);padding:1px 6px;border-radius:5px;}
+      .reader-body pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.65;margin:0 0 1.1em;}
+      .reader-body pre code{background:none;padding:0;color:inherit;font-size:inherit;}
+      .reader-body blockquote{margin:0 0 1.1em;padding:4px 0 4px 18px;border-left:3px solid var(--amber);color:var(--ink-soft);}
+      .reader-body .fig{border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:0 0 1.1em;}
+      .reader-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);}
+      .btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:9px 16px;font-size:14.5px;font-weight:600;cursor:pointer;min-height:40px;font-family:var(--sans);}
+      .btn:hover{border-color:var(--teal);color:var(--teal);text-decoration:none;}
+      .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;}
+      .btn.primary:hover{opacity:.9;color:#fff;}
+
+      /* ---- post cards ---- */
+      .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;display:flex;flex-direction:column;gap:9px;cursor:pointer;text-align:left;font-family:var(--sans);width:100%;transition:border-color .15s ease, transform .15s ease;}
+      .card:hover{border-color:var(--teal);transform:translateY(-2px);}
+      .card h3{font-family:var(--serif);font-size:19.5px;line-height:1.45;margin:0;font-weight:700;color:var(--ink);}
+      .card p{margin:0;color:var(--ink-soft);font-size:14.5px;line-height:1.7;flex:1;}
+      .card .c-foot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);flex-wrap:wrap;}
+      .card .read{margin-left:auto;color:var(--teal);font-weight:600;}
+      .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;letter-spacing:.02em;}
+      .tag.cs{background:var(--teal-soft);color:var(--teal);}
+      .tag.life{background:var(--amber-soft);color:var(--amber);}
+      .date{font-family:var(--mono);font-size:12.5px;color:var(--muted);}
+
+      /* ---- filter ---- */
+      .filterbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+      .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);border-radius:999px;padding:8px 18px;font-size:14.5px;font-weight:600;cursor:pointer;min-height:38px;font-family:var(--sans);}
+      .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+      .chip:hover{border-color:var(--ink-soft);}
+
+      /* ---- about / deploy ---- */
+      .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+      .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;}
+      .panel h3{font-family:var(--serif);font-size:19px;margin:0 0 10px;}
+      .panel p{margin:0 0 10px;color:var(--ink-soft);font-size:15px;}
+      .panel p:last-child{margin-bottom:0;}
+      .steps{margin:0;padding-left:1.3em;color:var(--ink-soft);font-size:15px;}
+      .steps li{margin:.45em 0;}
+      .steps code,.panel code{font-family:var(--mono);font-size:.87em;background:var(--surface-2);padding:1px 6px;border-radius:5px;color:var(--ink);}
+      .tpl{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.65;font-family:var(--mono);white-space:pre;margin:14px 0 0;}
+      .now-list{list-style:none;margin:0;padding:0;}
+      .now-list li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px;color:var(--ink-soft);}
+      .now-list li:last-child{border-bottom:none;}
+      .now-list .k{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-soft);border-radius:5px;padding:2px 8px;height:fit-content;white-space:nowrap;margin-top:3px;}
+
+      footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px;}
+      .foot-in{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+      .foot-in .right{margin-left:auto;font-family:var(--mono);font-size:13px;}
+      .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;z-index:50;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);}
+      .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+      .hidden{display:none!important;}
+
+      @media (max-width:760px){
+        .hero{padding-top:34px;}
+        .grid{grid-template-columns:1fr;}
+        .two-col{grid-template-columns:1fr;}
+        .reader{padding:24px 20px 20px;}
+        .reader-body pre{white-space:pre-wrap;word-break:break-word;}
+        .reader h2{font-size:23px;}
+        .topnav a{padding:8px 8px;}
+        .topnav .navlink{display:none;}
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto;}
+        .card{transition:none;}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#top">mrnobodycheems<span class="dot">.</span>blog</a>
+        <nav class="topnav" aria-label="主导航">
+          <a class="navlink" href="#cs">计算机学习</a>
+          <a class="navlink" href="#life">个人生活</a>
+          <a class="navlink" href="#write">添加文章</a>
+          <a class="navlink" href="#about">关于</a>
+          <a class="gh-btn" href="https://github.com/mrnobodycheems" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" id="top">
+      <!-- Hero -->
+      <div class="hero">
+        <h1>记录学到的东西，<br />和认真生活的<span class="hl">日常</span>。</h1>
+        <p class="lede">你好，我是 Tim。这里主要写两件事：一是计算机学习——Python、机器学习和数据比赛的笔记与复盘；二是个人生活——读书、英语和一些日常碎碎念。写下来，是为了下次还能找得到。</p>
+        <span class="handle">
+          <span class="avatar" aria-hidden="true">T</span>
+          GitHub · <a href="https://github.com/mrnobodycheems" target="_blank" rel="noopener">@mrnobodycheems</a>
+        </span>
+        <div>
+          <a class="open-blog" href="https://mrnobodycheems.github.io" target="_blank" rel="noopener">打开我的博客 mrnobodycheems.github.io →</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>4</b><span>篇文章</span></div>
+          <div><b>2</b><span>个栏目</span></div>
+          <div><b>2026</b><span>开始写作</span></div>
+        </div>
+      </div>
+
+      <!-- Reader -->
+      <article class="reader" id="reader" aria-live="polite">
+        <div class="r-meta">
+          <span class="tag cs" id="r-tag">计算机学习</span>
+          <span class="date" id="r-date">2026-12-01</span>
+        </div>
+        <h2 id="r-title"></h2>
+        <div class="r-sub" id="r-sub"></div>
+        <div class="reader-body" id="r-body"></div>
+        <div class="reader-foot">
+          <button class="btn" type="button" id="copy-link">复制本页链接</button>
+          <a class="btn" href="https://github.com/mrnobodycheems" target="_blank" rel="noopener">去 GitHub 看代码</a>
+          <button class="btn primary" type="button" id="next-post">读下一篇 →</button>
+        </div>
+      </article>
+
+      <!-- All posts -->
+      <section id="all">
+        <div class="sec-head">
+          <h2>全部文章</h2>
+          <p>点任意一篇，在上方阅读区打开全文</p>
+        </div>
+        <div class="filterbar" role="group" aria-label="按栏目筛选">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-filter="cs" aria-pressed="false">计算机学习</button>
+          <button class="chip" type="button" data-filter="life" aria-pressed="false">个人生活</button>
+        </div>
+        <div class="grid" id="post-grid"></div>
+      </section>
+
+      <!-- CS column -->
+      <section id="cs">
+        <div class="sec-head">
+          <h2>计算机学习</h2>
+          <p>Python · 机器学习 · 数据比赛 · 课程笔记</p>
+        </div>
+        <div class="grid" id="cs-grid"></div>
+      </section>
+
+      <!-- Life column -->
+      <section id="life">
+        <div class="sec-head">
+          <h2>个人生活</h2>
+          <p>日常 · 英语 · 读书与计划</p>
+        </div>
+        <div class="grid" id="life-grid"></div>
+      </section>
+
+      <!-- Write guide -->
+      <section id="write">
+        <div class="sec-head">
+          <h2>添加新文章</h2>
+          <p>不用后台、不用数据库，只改一个文件</p>
+        </div>
+        <div class="panel">
+          <ol class="steps">
+            <li>用任意文本编辑器打开 <code>index.html</code>。</li>
+            <li>在文件里搜索 <code>在这里添加新文章</code>，会直接跳到文章数据（<code>POSTS</code> 列表）的位置——全部文章都存在那一段里，一篇是一个 <code>{ ... }</code> 块。</li>
+            <li>把下面的模板复制一份，粘贴到列表最前面，改掉标题、日期、摘要和正文（正文用 <code>&lt;p&gt;…&lt;/p&gt;</code> 分段）。</li>
+            <li>保存文件，再把 <code>index.html</code> 上传到 GitHub 仓库覆盖旧文件，博客就更新了。</li>
+          </ol>
+          <pre class="tpl">{
+  id: "my-new-post",        // 英文加短横线，别和已有文章重复
+  cat: "cs",                // cs = 计算机学习，life = 个人生活
+  catName: "计算机学习",     // 要和 cat 对应着改
+  date: "2026-12-05",
+  read: "约 3 分钟",
+  title: "文章标题写在这里",
+  excerpt: "一句话摘要，会显示在文章卡片上",
+  body: "&lt;p&gt;正文第一段。&lt;/p&gt;&lt;p&gt;正文第二段。&lt;/p&gt;"
+},</pre>
+        </div>
+      </section>
+
+      <!-- About + deploy -->
+      <section id="about">
+        <div class="sec-head">
+          <h2>关于这个博客</h2>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>最近在忙什么</h3>
+            <ul class="now-list">
+              <li><span class="k">KAGGLE</span><span>NFL Big Data Bowl 2027 已提交本科组，等 2027 年 1 月底出结果；接下来挑有实时排行榜的比赛练手。</span></li>
+              <li><span class="k">ML</span><span>跟着 fork 的 ML-For-Beginners 课程系统补机器学习基础，边学边记笔记。</span></li>
+              <li><span class="k">课程</span><span>大学物理光学部分，正在啃衍射光栅。</span></li>
+              <li><span class="k">英语</span><span>练 IELTS 口语，目标是开口不再卡壳。</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>把这个博客挂到 GitHub Pages</h3>
+            <p>本站是纯静态页面，免费托管在 GitHub Pages 上，地址就是 <code>mrnobodycheems.github.io</code>。更新只要三步：</p>
+            <ol class="steps">
+              <li>在 GitHub 新建仓库 <code>mrnobodycheems.github.io</code>（公开）。</li>
+              <li>把 <code>index.html</code> 和 <code>assets</code> 文件夹传到仓库根目录。</li>
+              <li>仓库 Settings → Pages，确认从 <code>main</code> 分支发布，稍等片刻即可访问。</li>
+            </ol>
+            <p>以后写新文章，改完文件再传一次就行，不需要服务器，也不用花钱。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-in">
+        <span>© 2026 Tim · 用 HTML 手写，托管在 GitHub Pages</span>
+        <span class="right"><a href="https://github.com/mrnobodycheems" target="_blank" rel="noopener">github.com/mrnobodycheems</a></span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- ★ 文章数据在下面这段脚本的 POSTS 列表里。添加新文章：用编辑器打开本文件，搜索「在这里添加新文章」即可定位。 -->
+    <script>
+      /* ================================================================
+         ★ 在这里添加新文章 ★
+         全部文章都在下面这个 POSTS 列表里，一篇是一个 { ... } 块。
+         添加方法：复制任意一篇的整块，粘贴到列表最前面，
+         再改 id / cat / catName / date / title / excerpt / body。
+         cat 只能填 "cs"（计算机学习）或 "life"（个人生活），
+         catName 要跟着改成对应的栏目名。
+         ================================================================ */
+      var POSTS = [
+        {
+          id: "nfl-big-data-bowl",
+          cat: "cs",
+          catName: "计算机学习",
+          date: "2026-12-01",
+          read: "约 6 分钟",
+          title: "我的第一个 Kaggle 比赛：NFL Big Data Bowl 2027 复盘",
+          excerpt: "问题是「Combine 体测里的跑动追踪数据，能不能预测球员进 NFL 之后的表现」。我提前定好检验方法、用 2025 年的数据做冻结验证，最后三个检验全部是零结果——而这恰恰是最值得写下来的一课。",
+          body:
+            "<p>这是我参加的第一个 Kaggle 比赛，选的是 NFL Big Data Bowl 2027（本科组）。这道题不拼排行榜分数，是评委打分制：足球价值 30%、数据科学 30%、文章 20%、可视化 20%。我给自己定的目标很简单：认真走完一遍完整的数据科学流程，然后如实交卷。</p>" +
+            "<h3>问题：体测的「跑动质量」能预测 NFL 表现吗？</h3>" +
+            "<p>NFL Combine（联合试训）会测球员的 40 码冲刺、弹跳这些传统指标，近几年还多了球员身上的追踪传感器数据。我想验证一个直觉：<strong>追踪数据里的跑动细节（最高速度、加速冲量、起跑爆发），会不会比传统体测指标更能预测球员进入 NFL 后的真实表现？</strong></p>" +
+            "<h3>方法：先定规则，再看数据</h3>" +
+            "<ul><li>数据是 2023–2025 三届球员队列，共 510 名球员、9 个 CSV 文件（约 2.31 GB），直接在 Kaggle Notebook 里挂载使用。</li><li>筛选阶段在 2023–2024 两届上看四条线：防守线冲传爆发 vs 擒杀率、外接手摆脱、防守后卫、进攻线。其中防守线那条在样本内最像样：40 码成绩与擒杀率 r = −0.393，最高冲传速度 r = +0.371，加速冲量 r = +0.295（55 名球员）。</li><li>关键一步：把检验方法<strong>提前写死（预注册）</strong>，然后用完全没碰过的 2025 年数据做冻结验证。</li></ul>" +
+            "<h3>结果：三个检验，全军覆没</h3>" +
+            "<pre><code>检验一 防守线擒杀率（2025 留出集 RMSE）\n  只用传统体测指标        0.00406\n  传统指标 + 追踪特征      0.00469   ← 更差\n\n检验二 外接手摆脱（逐球员，留出集 RMSE）\n  传统 0.5023  vs  加追踪 0.5040     ← 更差\n\n检验三 外接手摆脱（逐路线，46,656 条路线）\n  传统 1.8759  vs  加追踪 1.8834     ← 更差</code></pre>" +
+            "<p>三条线上，追踪特征<strong>一次都没有</strong>赢过传统体测指标。样本内看着漂亮的相关性（r 到 0.39），到了没见过的新一届球员身上就消失了。</p>" +
+            "<blockquote>结论不是「追踪数据没用」，而是：在这个样本量下，我没能找到它比传统指标多提供信息的证据。零结果也是结果，硬凑一个「成功故事」才是对数据撒谎。</blockquote>" +
+            "<h3>我学到的三件事</h3>" +
+            "<ul><li><strong>验证集要冻结。</strong>边看边调，调出来的都是噪声。</li><li><strong>样本内相关 ≠ 能预测。</strong>r = 0.39 在 55 个样本上，置信区间宽得吓人。</li><li><strong>先写好检验再跑数。</strong>预注册帮我省下了「再试试这个特征吧」的无限循环。</li></ul>" +
+            "<p>成品是一篇 670 词的 write-up 加公开 notebook，题目就叫《Does Combine Movement Travel to the NFL?》。2027 年 1 月 7 日截止前还能修改，评审到 1 月 25 日，结果大约 1 月 26 日公布。不管名次如何，这一趟流程走完，我对「怎么做一个诚实的实验」有了具体的体感。</p>"
+        },
+        {
+          id: "ml-for-beginners",
+          cat: "cs",
+          catName: "计算机学习",
+          date: "2026-11-28",
+          read: "约 4 分钟",
+          title: "开始系统学机器学习：fork 了 ML-For-Beginners 之后",
+          excerpt: "零散看教程最大的问题是不知道自己漏了什么。这次我把微软的 ML-For-Beginners 整个 fork 到自己的 GitHub，按课程顺序推进，学一课、记一课、交一次代码。",
+          body:
+            "<p>之前学机器学习的方式很碎：刷到什么看什么，会调包、能跑通 demo，但让我从零讲清「回归和分类到底差在哪」，就开始含糊。NFL 那次比赛更是提醒我，基础不牢，做实验时连坑在哪都看不出来。</p>" +
+            "<h3>这次换个学法</h3>" +
+            "<p>我把微软的开源课程 <strong>ML-For-Beginners</strong> fork 到了自己的 GitHub（<code>github.com/mrnobodycheems</code>），打算按它的顺序一课一课走：先回归、分类、聚类这些经典机器学习，再到自然语言处理、时间序列，最后是强化学习入门。每课都有讲解、练习和课后测验，正好补我缺的体系。</p>" +
+            "<h3>给自己定的三条规矩</h3>" +
+            "<ul><li><strong>代码必须自己敲一遍。</strong>复制粘贴跑通不算学过，敲的过程才会暴露「原来这里没懂」。</li><li><strong>每课写一段自己的话总结。</strong>写不出来，就是没学会，回去重看。</li><li><strong>进度提交到 GitHub。</strong>fork 的仓库就是学习日志，绿色小方格比任何打卡 App 都诚实。</li></ul>" +
+            "<h3>为什么从「经典 ML」开始，而不是直接上深度学习</h3>" +
+            "<p>因为比赛里真正救命的往往是基本功：怎么切分数据、怎么选指标、怎么判断过拟合。这些在经典机器学习里讲得最清楚。工具会一直变，但「拿一届没见过的数据验证」这种意识不会过时——这也是我在 NFL 比赛里交的学费换来的认识。</p>" +
+            "<p>接下来这个栏目会陆续放每课的笔记，写给自己看，也欢迎路过的人一起讨论。</p>"
+        },
+        {
+          id: "diffraction-grating",
+          cat: "cs",
+          catName: "计算机学习",
+          date: "2026-11-16",
+          read: "约 5 分钟",
+          title: "大学物理笔记：衍射光栅为什么能把光「拆开」",
+          excerpt: "一束白光过光栅，出来是一道彩虹。这篇笔记把光栅方程 d·sinθ = kλ 从「背下来」变成「推得出」：关键是每条缝既衍射又互相干涉，缺级就是两者打架的结果。",
+          body:
+            "<p>物理课讲到光学部分的衍射光栅（§20.3），PPT 划过去很快，自己对着公式 d·sinθ = kλ 发呆：每个符号都认识，但为什么是它说了算，心里没底。这篇笔记是我把推导补完后的整理。</p>" +
+            "<h3>先想清楚：光栅 = 很多条缝排队</h3>" +
+            "<p>单缝衍射我们学过：一束光过一条窄缝，会在屏幕上铺开成中央很亮、两侧渐暗的条纹。双缝则是干涉：两束光叠加，某些方向加强、某些方向抵消。光栅不过是把缝的数量从 2 条加到成千上万条——<strong>每条缝自己衍射，所有缝之间又互相干涉</strong>，最终图样是两者相乘的结果。</p>" +
+            "<h3>光栅方程从哪来</h3>" +
+            "<p>相邻两条缝射出的光，在衍射角 θ 方向上的光程差是 d·sinθ（d 是相邻缝的间距，叫光栅常数）。当这个光程差正好等于波长的整数倍时，所有缝的光都同相位叠加，亮到极点：</p>" +
+            "<pre><code>d · sinθ = kλ    (k = 0, ±1, ±2, …)\n\nd = a + b（缝宽 a + 不透光部分宽 b）\nk 叫衍射级次，k = 0 时所有波长都重合（白光还是白光）\nk ≠ 0 时，不同 λ 的 θ 不同 —— 光被按颜色「拆开」了</code></pre>" +
+            "<p>这就是光栅能当分光元件的原因：同一级次里，波长越长偏折越大，白光进去，彩虹出来，而且级次越高拆得越开。</p>" +
+            "<h3>缺级：衍射和干涉打架的地方</h3>" +
+            "<p>最容易错的是缺级现象。干涉说某个方向应该最亮，但如果这个方向恰好落在单缝衍射的暗纹上，那一级主极大就直接消失。比如 d = 3a 时，k = ±3、±6… 这些级次全部缺席。判断方法：缺级发生在 <code>k = (d/a)·k'</code>（k' 是单缝暗纹级次）处。</p>" +
+            "<ul><li>主极大位置只由 d 和 λ 决定，与缝数 N 无关；</li><li>N 越大，主极大越锐利、越亮——这是光栅分辨率高的根本原因；</li><li>分辨本领 R = λ/Δλ = kN，想分辨靠得近的谱线，要么高级次，要么多刻线。</li></ul>" +
+            "<p>把这三点想通之后，课后题基本就是代公式了。学物理最怕「公式都认识、题不会做」，其实缺的往往只是中间这段「为什么」。</p>"
+        },
+        {
+          id: "hello-world",
+          cat: "life",
+          catName: "个人生活",
+          date: "2026-11-10",
+          read: "约 3 分钟",
+          title: "Hello World：这个博客，以及接下来想做的事",
+          excerpt: "第一篇。为什么开这个博客、这里会写什么、不会写什么。顺便立几个小目标：把机器学习学完一轮、IELTS 口语练到敢开口、Kaggle 认真打一场。",
+          body:
+            "<p>每个程序员的第一行代码都是 Hello World，博客的第一篇也免不了俗：你好，世界，这里以后就是我的自留地了。</p>" +
+            "<h3>为什么开博客</h3>" +
+            "<p>起因很实际：这半年学的东西越来越多——机器学习、数据比赛、大学物理、英语口语——笔记散在各个 App 和文件夹里，过段时间自己都找不到。写博客是个笨办法，但笨办法有个好处：<strong>为了写给别人看，我必须先把自己讲明白</strong>，而讲不明白的地方，就是还没学懂的地方。</p>" +
+            "<h3>这里会写什么</h3>" +
+            "<ul><li><strong>计算机学习</strong>：课程笔记、比赛复盘、踩过的坑。逼自己把学到的东西写成人话，是这个栏目存在的意义。</li><li><strong>个人生活</strong>：英语练习的进展、读书和观影的零碎想法、阶段性的小结和计划。</li></ul>" +
+            "<h3>接下来想做的几件事</h3>" +
+            "<ul><li>把 ML-For-Beginners 按顺序学完一轮，笔记同步更新到这里；</li><li>去 Kaggle 认真打一场比赛，完整走一遍数据科学的流程；</li><li>IELTS 口语坚持练，先把「敢开口说满一分钟」做到；</li><li>考虑出国留学的规划，慢慢查、慢慢想，不急着下结论。</li></ul>" +
+            "<p>更新频率不立 flag，学到了、想通了、或者单纯想记下来，就写一篇。如果你是路过看到这里的同行，欢迎去我的 GitHub（<code>@mrnobodycheems</code>）逛逛，那边放代码，这边放文字。</p>" +
+            "<blockquote>先开始，再完美。第一篇写得粗糙没关系，重要的是它存在。</blockquote>"
+        }
+      ];
+
+      var grid = document.getElementById("post-grid");
+      var csGrid = document.getElementById("cs-grid");
+      var lifeGrid = document.getElementById("life-grid");
+      var currentId = POSTS[0].id;
+
+      function cardHTML(p) {
+        return '<span class="tag ' + p.cat + '">' + p.catName + "</span>" +
+          "<h3>" + p.title + "</h3>" +
+          "<p>" + p.excerpt + "</p>" +
+          '<span class="c-foot"><span class="date">' + p.date + "</span><span>" + p.read + '</span><span class="read">阅读全文 →</span></span>';
+      }
+      function makeCard(p, withCat) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "card";
+        b.setAttribute("data-id", p.id);
+        b.setAttribute("data-cat", p.cat);
+        b.innerHTML = cardHTML(p);
+        b.addEventListener("click", function () { openPost(p.id, true); });
+        return b;
+      }
+      POSTS.forEach(function (p) {
+        grid.appendChild(makeCard(p));
+        if (p.cat === "cs") csGrid.appendChild(makeCard(p));
+        if (p.cat === "life") lifeGrid.appendChild(makeCard(p));
+      });
+
+      function openPost(id, scroll) {
+        var p = null;
+        for (var i = 0; i < POSTS.length; i++) if (POSTS[i].id === id) p = POSTS[i];
+        if (!p) return;
+        currentId = id;
+        var tag = document.getElementById("r-tag");
+        tag.textContent = p.catName;
+        tag.className = "tag " + p.cat;
+        document.getElementById("r-date").textContent = p.date + " · " + p.read;
+        document.getElementById("r-title").textContent = p.title;
+        document.getElementById("r-sub").textContent = p.excerpt;
+        document.getElementById("r-body").innerHTML = p.body;
+        if (scroll) document.getElementById("reader").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      openPost(currentId, false);
+
+      document.getElementById("next-post").addEventListener("click", function () {
+        var idx = 0;
+        for (var i = 0; i < POSTS.length; i++) if (POSTS[i].id === currentId) idx = i;
+        openPost(POSTS[(idx + 1) % POSTS.length].id, true);
+      });
+
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2400);
+      }
+      document.getElementById("copy-link").addEventListener("click", function () {
+        var done = function () { showToast("链接已复制，去分享给朋友吧"); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("https://mrnobodycheems.github.io/#" + currentId).then(done, function () { showToast("复制失败，请手动复制地址栏链接"); });
+        } else {
+          showToast("当前浏览器不支持一键复制");
+        }
+      });
+
+      var chips = document.querySelectorAll(".chip");
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          var f = chip.getAttribute("data-filter");
+          grid.querySelectorAll(".card").forEach(function (card) {
+            card.classList.toggle("hidden", f !== "all" && card.getAttribute("data-cat") !== f);
+          });
+        });
+      });
+
+      if (location.hash) {
+        var hid = location.hash.slice(1);
+        for (var j = 0; j < POSTS.length; j++) {
+          if (POSTS[j].id === hid) { openPost(hid, false); break; }
+        }
+      }
+    </script>
+  </body>
+</html>
